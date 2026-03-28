@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html"     onclick="closeMobileNav()">Home</a>
+  <a href="dashboard.html" onclick="closeMobileNav()">Dashboard</a>
+  <a href="study.html"     onclick="closeMobileNav()">Study</a>
+  <a href="tools.html"     onclick="closeMobileNav()">Tools</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="#" onclick="logoutUser();closeMobileNav();" style="color:#ff5050;">Sign Out</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-user" id="nav-user">
+      <div class="nav-avatar" id="nav-avatar">?</div>
+      <div class="nav-user-info">
+        <span id="nav-username">Loading...</span>
+        <a href="#" onclick="logoutUser()" class="nav-signout">Sign out</a>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <span class="label">Your Account</span>
+  <h1 class="section-title">My Profile</h1>
+  <p class="section-sub">Update your details. Your progress and data are always saved on your device.</p>
+</div>
+
+<section style="padding: 0 5% 100px;">
+  <div class="profile-grid reveal">
+
+    <!-- PROFILE CARD -->
+    <div class="profile-card-left">
+      <div class="profile-avatar-big" id="profile-avatar-big">?</div>
+      <h2 class="profile-fullname" id="profile-fullname">Your Name</h2>
+      <p class="profile-school"  id="profile-school-label">School · Grade · Province</p>
+
+      <div class="profile-badges">
+        <div class="profile-badge" id="badge-streak">🔥 <span id="badge-streak-val">0</span> Day Streak</div>
+        <div class="profile-badge" id="badge-member">📅 Member since <span id="badge-since">2026</span></div>
+      </div>
+
+      <div class="profile-stats-mini">
+        <div class="psm-item">
+          <div class="psm-val" id="psm-tasks">0</div>
+          <div class="psm-label">Tasks Done</div>
+        </div>
+        <div class="psm-item">
+          <div class="psm-val" id="psm-sessions">0</div>
+          <div class="psm-label">Sessions</div>
+        </div>
+        <div class="psm-item">
+          <div class="psm-val" id="psm-days">0</div>
+          <div class="psm-label">Days Active</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px;">
+        <a href="dashboard.html" class="btn btn-outline" style="width:100%;justify-content:center;">← Back to Dashboard</a>
+        <button class="btn" onclick="logoutUser()" style="width:100%;background:rgba(255,80,80,0.1);border:1px solid rgba(255,80,80,0.3);color:#ff5050;">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- EDIT FORM -->
+    <div class="profile-form-wrap">
+      <div class="tool-box">
+        <div class="tool-box-header">
+          <h2>Edit Profile</h2>
+          <p>Changes save instantly to your device.</p>
+        </div>
+        <div style="padding: 28px 36px 36px;">
+          <form onsubmit="saveProfile(event)" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" id="pf-firstname" placeholder="First name" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" id="pf-lastname" placeholder="Last name" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="pf-email" placeholder="you@email.com" disabled style="opacity:0.5;cursor:not-allowed;">
+              <span style="font-size:11px;color:var(--muted);margin-top:4px;">Email cannot be changed</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Grade *</label>
+                <select id="pf-grade" required>
+                  <option value="" disabled>Select grade</option>
+                  <option>Grade 8</option><option>Grade 9</option>
+                  <option>Grade 10</option><option>Grade 11</option>
+                  <option>Grade 12</option>
+                  <option>University Year 1</option>
+                  <option>University Year 2</option>
+                  <option>University Year 3+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Province *</label>
+                <select id="pf-province" required>
+                  <option value="" disabled>Select province</option>
+                  <option>Gauteng</option><option>Western Cape</option>
+                  <option>KwaZulu-Natal</option><option>Eastern Cape</option>
+                  <option>Limpopo</option><option>Mpumalanga</option>
+                  <option>North West</option><option>Free State</option>
+                  <option>Northern Cape</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>School Name *</label>
+              <input type="text" id="pf-school" placeholder="Your school name" required>
+            </div>
+            <div class="form-group">
+              <label>Learning Goals (optional)</label>
+              <textarea id="pf-goals" placeholder="e.g. Pass matric with Bachelor pass, apply for UCT engineering..." style="min-height:100px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Subjects (comma separated)</label>
+              <input type="text" id="pf-subjects" placeholder="e.g. Maths, Physical Science, English, Life Sciences">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Changes</button>
+          </form>
+
+          <!-- CHANGE PASSWORD -->
+          <div style="margin-top:32px;padding-top:28px;border-top:1px solid var(--border);">
+            <h3 style="font-family:var(--font-display);font-size:18px;color:var(--white);margin-bottom:16px;">Change Password</h3>
+            <form onsubmit="changePassword(event)" novalidate>
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="pw-current" placeholder="Current password">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>New Password</label>
+                  <input type="password" id="pw-new" placeholder="New password" minlength="6">
+                </div>
+                <div class="form-group">
+                  <label>Confirm Password</label>
+                  <input type="password" id="pw-confirm" placeholder="Confirm new password">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-outline" style="width:100%;">Update Password</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="study.html">Study</a>
+      <a href="tools.html">Tools</a>
+      <a href="teacher-portal.html">Teachers</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

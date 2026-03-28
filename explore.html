@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress-bar"></div>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
+  <a href="explore.html" onclick="closeMobileNav()">Explore</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="dashboard.html" onclick="closeMobileNav()">Dashboard</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="explore.html" class="active">Explore</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-user" id="nav-user"></div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <span class="label">Your Future Starts Here</span>
+  <h1 class="section-title">Explore</h1>
+  <p class="section-sub">APS calculator, university guide, career explorer, past papers, and your NSC exam countdown — all in one place.</p>
+</div>
+
+<!-- EXAM COUNTDOWN -->
+<section style="padding:0 5% 0;">
+  <div style="max-width:1100px;margin:0 auto 48px;">
+    <div class="exam-countdown-bar reveal">
+      <div class="ecb-title">
+        <span style="font-size:20px;">📅</span>
+        <div>
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">NSC Examinations 2026</div>
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--white);">Matric Exam Countdown</div>
+        </div>
+      </div>
+      <div class="ecb-timers" id="ecb-timers"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 5% 100px;">
+  <div style="max-width:1100px;margin:0 auto;">
+
+    <!-- EXPLORE TABS -->
+    <div class="tool-tabs reveal">
+      <button class="tool-tab active" onclick="switchTab('aps',this)">🎓 APS Calculator</button>
+      <button class="tool-tab" onclick="switchTab('universities',this)">🏛 Universities</button>
+      <button class="tool-tab" onclick="switchTab('careers',this)">💼 Career Explorer</button>
+      <button class="tool-tab" onclick="switchTab('papers',this)">📄 Past Papers</button>
+    </div>
+
+    <!-- APS CALCULATOR -->
+    <div class="tool-panel active" id="tab-aps">
+      <div class="tool-box reveal">
+        <div class="tool-box-header">
+          <h2>APS Calculator</h2>
+          <p>Enter your matric subject marks to calculate your Admission Point Score (APS) and see which universities and programmes you qualify for.</p>
+        </div>
+        <div style="padding:24px 36px 0;">
+          <div class="aps-grid">
+            <div class="form-group">
+              <label>Home Language *</label>
+              <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+                <input type="text" id="aps-lang-name" placeholder="e.g. English HL" value="Home Language">
+                <input type="number" id="aps-lang" placeholder="%" min="0" max="100" style="width:80px;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Mathematics or Math Literacy *</label>
+              <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+                <select id="aps-maths-type">
+                  <option value="maths">Mathematics</option>
+                  <option value="mathlit">Mathematical Literacy</option>
+                </select>
+                <input type="number" id="aps-maths" placeholder="%" min="0" max="100" style="width:80px;">
+              </div>
+            </div>
+          </div>
+          <div id="aps-subjects">
+            <div class="aps-subject-row">
+              <input type="text" class="aps-subj-name" placeholder="Subject name" value="Physical Sciences">
+              <input type="number" class="aps-subj-mark" placeholder="%" min="0" max="100">
+              <button class="grade-remove-btn" onclick="removeApsRow(this)">✕</button>
+            </div>
+            <div class="aps-subject-row">
+              <input type="text" class="aps-subj-name" placeholder="Subject name" value="Life Sciences">
+              <input type="number" class="aps-subj-mark" placeholder="%" min="0" max="100">
+              <button class="grade-remove-btn" onclick="removeApsRow(this)">✕</button>
+            </div>
+            <div class="aps-subject-row">
+              <input type="text" class="aps-subj-name" placeholder="Subject name" value="History">
+              <input type="number" class="aps-subj-mark" placeholder="%" min="0" max="100">
+              <button class="grade-remove-btn" onclick="removeApsRow(this)">✕</button>
+            </div>
+            <div class="aps-subject-row">
+              <input type="text" class="aps-subj-name" placeholder="Subject name" value="Life Orientation">
+              <input type="number" class="aps-subj-mark" placeholder="%" min="0" max="100">
+              <button class="grade-remove-btn" onclick="removeApsRow(this)">✕</button>
+            </div>
+          </div>
+          <div class="grade-actions">
+            <button class="btn btn-outline" onclick="addApsRow()">+ Add Subject</button>
+            <button class="btn btn-primary" onclick="calculateAPS()">Calculate APS</button>
+          </div>
+        </div>
+        <div id="aps-result" style="display:none;padding:0 36px 36px;">
+          <div class="aps-result-card">
+            <div class="aps-score-display">
+              <div class="aps-score-num" id="aps-score">0</div>
+              <div class="aps-score-label">Your APS Score</div>
+            </div>
+            <div class="aps-qualifier-list" id="aps-qualifiers"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIVERSITIES -->
+    <div class="tool-panel" id="tab-universities">
+      <div class="reveal">
+        <div class="filter-bar" style="margin-bottom:20px;">
+          <button class="filter-btn active" data-ufilter="all" onclick="filterUniversities('all',this)">All</button>
+          <button class="filter-btn" data-ufilter="gauteng" onclick="filterUniversities('gauteng',this)">Gauteng</button>
+          <button class="filter-btn" data-ufilter="western-cape" onclick="filterUniversities('western-cape',this)">Western Cape</button>
+          <button class="filter-btn" data-ufilter="kwazulu-natal" onclick="filterUniversities('kwazulu-natal',this)">KwaZulu-Natal</button>
+          <button class="filter-btn" data-ufilter="other" onclick="filterUniversities('other',this)">Other</button>
+        </div>
+      </div>
+      <div class="uni-grid reveal" id="uni-grid"></div>
+    </div>
+
+    <!-- CAREER EXPLORER -->
+    <div class="tool-panel" id="tab-careers">
+      <div class="tool-box reveal" style="margin-bottom:24px;">
+        <div class="tool-box-header">
+          <h2>Career Explorer</h2>
+          <p>Select your best subjects to discover which careers and university programmes you're suited for.</p>
+        </div>
+        <div style="padding:24px 36px 28px;">
+          <div class="career-subject-picker">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Select your strongest subjects:</p>
+            <div class="career-subject-tags" id="career-tags"></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:20px;" onclick="exploreCareers()">Find My Careers</button>
+        </div>
+      </div>
+      <div id="career-results"></div>
+    </div>
+
+    <!-- PAST PAPERS -->
+    <div class="tool-panel" id="tab-papers">
+      <div class="reveal">
+        <div class="filter-bar" style="margin-bottom:16px;">
+          <button class="filter-btn active" data-pfilter="all" onclick="filterPapers('all',this)">All Subjects</button>
+          <button class="filter-btn" data-pfilter="maths" onclick="filterPapers('maths',this)">Mathematics</button>
+          <button class="filter-btn" data-pfilter="science" onclick="filterPapers('science',this)">Phys Sciences</button>
+          <button class="filter-btn" data-pfilter="english" onclick="filterPapers('english',this)">English</button>
+          <button class="filter-btn" data-pfilter="life" onclick="filterPapers('life',this)">Life Sciences</button>
+          <button class="filter-btn" data-pfilter="accounting" onclick="filterPapers('accounting',this)">Accounting</button>
+          <button class="filter-btn" data-pfilter="history" onclick="filterPapers('history',this)">History</button>
+        </div>
+        <div class="filter-bar" style="margin-bottom:20px;">
+          <button class="filter-btn active" data-yfilter="all" onclick="filterPaperYear('all',this)">All Years</button>
+          <button class="filter-btn" data-yfilter="2024" onclick="filterPaperYear('2024',this)">2024</button>
+          <button class="filter-btn" data-yfilter="2023" onclick="filterPaperYear('2023',this)">2023</button>
+          <button class="filter-btn" data-yfilter="2022" onclick="filterPaperYear('2022',this)">2022</button>
+          <button class="filter-btn" data-yfilter="2021" onclick="filterPaperYear('2021',this)">2021</button>
+        </div>
+      </div>
+      <div class="papers-grid reveal" id="papers-grid"></div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="explore.html">Explore</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="tools.html">Tools</a>
+      <a href="teacher-portal.html">Teachers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="lang-switcher" style="margin-bottom:12px;"></div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems · CAPS Aligned</div>
+  </div>
+</footer>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

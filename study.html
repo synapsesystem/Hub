@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Tips — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="label">Level Up</span>
+  <h1 class="section-title">Study Smarter</h1>
+  <p class="section-sub">Proven techniques, a built-in Pomodoro timer, and focus strategies used by top students worldwide.</p>
+</div>
+
+<!-- POMODORO TIMER -->
+<section style="padding: 0 5% 80px;">
+  <div class="pomodoro-section">
+    <div class="reveal">
+      <span class="label">Built-in Tool</span>
+      <h2 class="section-title">Pomodoro Timer</h2>
+      <p class="section-sub">Work in focused bursts. 25 minutes on, 5 minutes off — the most proven study method.</p>
+    </div>
+    <div class="pomodoro-box reveal">
+      <div class="timer-mode-btns">
+        <button class="mode-btn active" data-mode="focus">Focus 60</button>
+        <button class="mode-btn" data-mode="short">Short Break 5</button>
+        <button class="mode-btn" data-mode="long">Long Break 15</button>
+      </div>
+
+      <div class="timer-ring">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle class="timer-ring-bg" cx="80" cy="80" r="70"/>
+          <circle class="timer-ring-fill" id="timer-ring-fill" cx="80" cy="80" r="70"/>
+        </svg>
+        <div class="timer-center">
+          <div class="timer-time" id="timer-time">25:00</div>
+          <div class="timer-phase" id="timer-phase">Focus</div>
+        </div>
+      </div>
+
+      <div class="timer-controls" style="margin-top: 24px;">
+        <button class="btn btn-primary" id="timer-start">Start</button>
+        <button class="btn btn-outline" id="timer-reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY TIPS GRID -->
+<section style="padding: 0 5% 100px;">
+  <div style="max-width:1100px; margin: 0 auto;">
+    <div class="reveal">
+      <span class="label">Techniques</span>
+      <h2 class="section-title">Study Methods That Work</h2>
+      <p class="section-sub">Pick the technique that matches your learning style and commit to it.</p>
+    </div>
+    <div class="study-grid reveal">
+
+      <div class="study-card">
+        <span class="study-card-icon">🧠</span>
+        <h3>Active Recall</h3>
+        <ul>
+          <li>Test yourself instead of re-reading notes</li>
+          <li>Use flashcards or blank paper to recall facts</li>
+          <li>Answer questions before looking at the answer</li>
+          <li>Works best for exams and definitions</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">🔁</span>
+        <h3>Spaced Repetition</h3>
+        <ul>
+          <li>Revisit material at increasing intervals</li>
+          <li>Day 1 → Day 3 → Day 7 → Day 14</li>
+          <li>Use apps like Anki for automated scheduling</li>
+          <li>Best for language and memory-heavy subjects</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">✍️</span>
+        <h3>Cornell Note-Taking</h3>
+        <ul>
+          <li>Divide page: notes | cues | summary</li>
+          <li>Write cues/questions after the lecture</li>
+          <li>Summarise each page in 2–3 sentences</li>
+          <li>Review within 24 hours for retention</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">🧩</span>
+        <h3>The Feynman Technique</h3>
+        <ul>
+          <li>Explain the concept like you're teaching it</li>
+          <li>Find gaps — go back and learn those parts</li>
+          <li>Simplify until a child could understand</li>
+          <li>Forces deep understanding, not memorisation</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">📵</span>
+        <h3>Remove Distractions</h3>
+        <ul>
+          <li>Put phone on Do Not Disturb or in another room</li>
+          <li>Use site blockers like Cold Turkey or Freedom</li>
+          <li>Study in a dedicated, clutter-free space</li>
+          <li>Let others know you're in focus mode</li>
+        </ul>
+      </div>
+
+      <div class="study-card">
+        <span class="study-card-icon">🌙</span>
+        <h3>Sleep & Recovery</h3>
+        <ul>
+          <li>7–9 hours of sleep consolidates memory</li>
+          <li>Avoid all-nighters before exams</li>
+          <li>Short naps (20 min) improve focus</li>
+          <li>Exercise boosts brain performance by 20%</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="teacher-portal.html">Teachers</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

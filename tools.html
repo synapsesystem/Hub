@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html"        onclick="closeMobileNav()">Home</a>
+  <a href="study.html"        onclick="closeMobileNav()">Study</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="motivation.html"   onclick="closeMobileNav()">Motivation</a>
+  <a href="tools.html"        onclick="closeMobileNav()">Tools</a>
+  <a href="resources.html"    onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html"      onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <span class="label">Student Tools</span>
+  <h1 class="section-title">Your Academic Toolkit</h1>
+  <p class="section-sub">Grade calculator, study planner, and to-do list — everything saves automatically to your device.</p>
+</div>
+
+<!-- ── STREAK BANNER ── -->
+<div style="padding: 0 5% 0;">
+  <div class="streak-banner reveal" id="streak-banner">
+    <div class="streak-flame">🔥</div>
+    <div>
+      <div class="streak-num" id="streak-count">0</div>
+      <div class="streak-label">Day Streak</div>
+    </div>
+    <div class="streak-msg" id="streak-msg">Visit daily to build your streak!</div>
+  </div>
+</div>
+
+<section style="padding: 40px 5% 100px;">
+  <div style="max-width:1100px; margin:0 auto;">
+
+    <!-- TABS -->
+    <div class="tool-tabs reveal">
+      <button class="tool-tab active" onclick="switchTab('grades', this)">📊 Grade Calculator</button>
+      <button class="tool-tab" onclick="switchTab('planner', this)">📅 Study Planner</button>
+      <button class="tool-tab" onclick="switchTab('todo', this)">✅ To-Do List</button>
+    </div>
+
+    <!-- ── GRADE CALCULATOR ── -->
+    <div class="tool-panel active" id="tab-grades">
+      <div class="tool-box reveal">
+        <div class="tool-box-header">
+          <h2>Grade Calculator</h2>
+          <p>Enter your marks and weights to calculate your final grade.</p>
+        </div>
+        <div id="grade-rows">
+          <div class="grade-row">
+            <input type="text"   class="grade-subject" placeholder="Subject / Assessment">
+            <input type="number" class="grade-mark"    placeholder="Mark (%)" min="0" max="100">
+            <input type="number" class="grade-weight"  placeholder="Weight (%)" min="0" max="100">
+            <button class="grade-remove-btn" onclick="removeGradeRow(this)" title="Remove">✕</button>
+          </div>
+        </div>
+        <div class="grade-actions">
+          <button class="btn btn-outline" onclick="addGradeRow()">+ Add Subject</button>
+          <button class="btn btn-primary" onclick="calculateGrades()">Calculate</button>
+        </div>
+        <div class="grade-result" id="grade-result" style="display:none;">
+          <div class="grade-result-pct" id="grade-pct">0%</div>
+          <div class="grade-result-symbol" id="grade-symbol">—</div>
+          <div class="grade-result-label" id="grade-label">Weighted Average</div>
+          <div class="grade-bar-wrap"><div class="grade-bar" id="grade-bar"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STUDY PLANNER ── -->
+    <div class="tool-panel" id="tab-planner">
+      <div class="tool-box reveal">
+        <div class="tool-box-header">
+          <h2>Study Planner</h2>
+          <p>Add your subjects and exam dates — we'll generate a daily study schedule.</p>
+        </div>
+        <div id="planner-subjects">
+          <div class="planner-row">
+            <input type="text"  class="plan-subject" placeholder="Subject name">
+            <input type="date"  class="plan-date">
+            <input type="number" class="plan-hours" placeholder="Hours/day" min="1" max="12">
+            <button class="grade-remove-btn" onclick="removePlanRow(this)" title="Remove">✕</button>
+          </div>
+        </div>
+        <div class="grade-actions">
+          <button class="btn btn-outline" onclick="addPlanRow()">+ Add Subject</button>
+          <button class="btn btn-primary" onclick="generatePlan()">Generate Plan</button>
+        </div>
+        <div id="plan-output"></div>
+      </div>
+    </div>
+
+    <!-- ── TO-DO LIST ── -->
+    <div class="tool-panel" id="tab-todo">
+      <div class="tool-box reveal">
+        <div class="tool-box-header">
+          <h2>To-Do List</h2>
+          <p>Your tasks save automatically — they'll still be here when you come back.</p>
+        </div>
+        <div class="todo-input-row">
+          <input type="text" id="todo-input" placeholder="Add a task..." onkeydown="if(event.key==='Enter') addTodo()">
+          <select id="todo-priority">
+            <option value="high">🔴 High</option>
+            <option value="med" selected>🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+          <button class="btn btn-primary" onclick="addTodo()">Add</button>
+        </div>
+        <div class="todo-filters">
+          <button class="filter-btn active" onclick="filterTodos('all', this)">All</button>
+          <button class="filter-btn" onclick="filterTodos('active', this)">Active</button>
+          <button class="filter-btn" onclick="filterTodos('done', this)">Done</button>
+        </div>
+        <ul class="todo-list" id="todo-list"></ul>
+        <div class="todo-footer">
+          <span id="todo-count">0 tasks remaining</span>
+          <button class="todo-clear-btn" onclick="clearDone()">Clear Completed</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="tools.html">Tools</a>
+      <a href="resources.html">Resources</a>
+      <a href="teacher-portal.html">Teachers</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

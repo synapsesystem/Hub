@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impact Dashboard — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress-bar"></div>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="curriculum.html" onclick="closeMobileNav()">CAPS</a>
+  <a href="impact.html" onclick="closeMobileNav()">Impact</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="teacher-portal.html" onclick="closeMobileNav()">Teachers</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="impact.html" class="active">Impact</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="teacher-portal.html">Teachers</a></li>
+    </ul>
+    <div class="nav-user" id="nav-user"></div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="impact-hero">
+  <div class="impact-hero-inner">
+    <div class="reveal">
+      <div class="caps-badge">📊 Live Platform Data</div>
+      <h1 class="section-title" style="font-size:clamp(32px,5vw,60px);margin-top:16px;">Our Impact</h1>
+      <p class="section-sub" style="max-width:580px;">Real numbers. Real students. Real change. This data updates every time a student uses Student Hub — and will be submitted quarterly to the Department of Basic Education.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BIG IMPACT NUMBERS -->
+<section class="impact-numbers-section">
+  <div class="impact-numbers-inner">
+    <div class="impact-big-grid reveal">
+      <div class="impact-big-card">
+        <div class="impact-big-num" id="imp-students">0</div>
+        <div class="impact-big-label">Students Registered</div>
+        <div class="impact-big-sub">Across all 9 provinces</div>
+      </div>
+      <div class="impact-big-card">
+        <div class="impact-big-num" id="imp-schools">0</div>
+        <div class="impact-big-label">Schools Registered</div>
+        <div class="impact-big-sub">Public schools using Student Hub</div>
+      </div>
+      <div class="impact-big-card">
+        <div class="impact-big-num" id="imp-sessions">0</div>
+        <div class="impact-big-label">Study Sessions</div>
+        <div class="impact-big-sub">Pomodoro sessions completed</div>
+      </div>
+      <div class="impact-big-card">
+        <div class="impact-big-num" id="imp-tasks">0</div>
+        <div class="impact-big-label">Tasks Completed</div>
+        <div class="impact-big-sub">To-do items marked done</div>
+      </div>
+      <div class="impact-big-card">
+        <div class="impact-big-num" id="imp-teachers">0</div>
+        <div class="impact-big-label">Teachers</div>
+        <div class="impact-big-sub">Educators using the portal</div>
+      </div>
+      <div class="impact-big-card">
+        <div class="impact-big-num" id="imp-reports">0</div>
+        <div class="impact-big-label">Reports Generated</div>
+        <div class="impact-big-sub">Progress reports downloaded</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVINCE BREAKDOWN -->
+<section class="impact-section">
+  <div class="impact-inner">
+    <div class="reveal">
+      <span class="label">Geographic Reach</span>
+      <h2 class="section-title">Students by Province</h2>
+    </div>
+    <div class="province-grid reveal" id="province-grid"></div>
+  </div>
+</section>
+
+<!-- GRADE BREAKDOWN -->
+<section class="impact-section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="impact-inner">
+    <div class="reveal">
+      <span class="label">Grade Distribution</span>
+      <h2 class="section-title">Students by Grade</h2>
+    </div>
+    <div class="grade-bar-chart reveal" id="grade-chart"></div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="impact-section">
+  <div class="impact-inner">
+    <div class="reveal">
+      <span class="label">Top Performers</span>
+      <h2 class="section-title">School Leaderboard</h2>
+      <p class="section-sub">Schools ranked by average learner engagement. Updated daily.</p>
+    </div>
+    <div class="leaderboard-wrap reveal">
+      <div class="leaderboard-header">
+        <span>#</span><span>School</span><span>Province</span><span>Learners</span><span>Avg Streak</span><span>Score</span>
+      </div>
+      <div id="leaderboard-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DBE SUBMISSION NOTE -->
+<section class="impact-section" style="background:var(--bg2);">
+  <div class="impact-inner">
+    <div class="caps-footer-note reveal">
+      <div class="caps-fn-inner">
+        <div class="caps-fn-icon">🇿🇦</div>
+        <div>
+          <h3>Quarterly DBE Reporting</h3>
+          <p>This impact data is compiled into a formal report and submitted to the Department of Basic Education every quarter. The report includes learner counts by province, grade, and school — providing the DBE with measurable evidence of Student Hub's reach and educational value.</p>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary" style="font-size:12px;padding:9px 18px;" onclick="generateImpactReport()">📄 Download Impact Report</button>
+            <a href="contact.html" class="btn btn-outline" style="font-size:12px;padding:9px 18px;">Partner With Us →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="impact.html">Impact</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="tools.html">Tools</a>
+      <a href="teacher-portal.html">Teachers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="lang-switcher" style="margin-bottom:12px;"></div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems · CAPS Aligned</div>
+  </div>
+</footer>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

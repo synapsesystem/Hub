@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .offline-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 5%;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .offline-icon { font-size: 72px; margin-bottom: 8px; }
+    .offline-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px,5vw,48px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+    .offline-sub { font-size: 15px; color: var(--muted); max-width: 420px; line-height: 1.75; }
+    .offline-tips {
+      background: var(--card);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      max-width: 480px;
+      width: 100%;
+      text-align: left;
+    }
+    .offline-tips h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+    .offline-tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .offline-tip-item span { flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div class="offline-wrap">
+    <div class="offline-icon">📡</div>
+    <h1 class="offline-title">You're Offline</h1>
+    <p class="offline-sub">
+      No internet connection detected. Don't worry — you can still study using the content
+      already saved on your device.
+    </p>
+
+    <div class="offline-tips">
+      <h3>💡 What You Can Do Offline</h3>
+      <div class="offline-tip-item"><span>✅</span><p>Complete your to-do list tasks</p></div>
+      <div class="offline-tip-item"><span>⏱</span><p>Use the Pomodoro study timer</p></div>
+      <div class="offline-tip-item"><span>📊</span><p>Calculate your grades</p></div>
+      <div class="offline-tip-item"><span>📅</span><p>Review your study plan</p></div>
+      <div class="offline-tip-item"><span>🔥</span><p>Check your streak on the dashboard</p></div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <button class="btn btn-primary" onclick="window.location.reload()">Try Again</button>
+      <a href="tools.html" class="btn btn-outline">Open Study Tools</a>
+    </div>
+
+    <p style="font-size:12px;color:var(--muted);">
+      Student Hub works offline. Once you reconnect, everything will sync automatically.
+    </p>
+  </div>
+  <script src="lang.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

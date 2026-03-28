@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPS Curriculum — Student Hub</title>
+  <meta name="description" content="CAPS-aligned study resources for South African students Grade 8–12. Every resource mapped to the Curriculum and Assessment Policy Statement.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html"         onclick="closeMobileNav()">Home</a>
+  <a href="study.html"         onclick="closeMobileNav()">Study</a>
+  <a href="curriculum.html"    onclick="closeMobileNav()">CAPS Curriculum</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="motivation.html"    onclick="closeMobileNav()">Motivation</a>
+  <a href="tools.html"         onclick="closeMobileNav()">Tools</a>
+  <a href="resources.html"     onclick="closeMobileNav()">Resources</a>
+  <a href="dashboard.html"     onclick="closeMobileNav()">Dashboard</a>
+  <a href="contact.html"       onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-user" id="nav-user"></div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="caps-hero">
+  <div class="caps-hero-inner">
+    <div class="caps-badge reveal">
+      <span>🇿🇦</span> Aligned to the South African CAPS Framework
+    </div>
+    <h1 class="section-title reveal" style="font-size:clamp(32px,5vw,60px);">
+      CAPS Curriculum<br><em style="color:var(--green);font-style:normal;">Study Hub</em>
+    </h1>
+    <p class="section-sub reveal" style="max-width:600px;">
+      Every resource, tip, and tool on Student Hub is mapped to the Department of Basic Education's
+      Curriculum and Assessment Policy Statement (CAPS) for Grades 8–12.
+    </p>
+    <!-- GRADE SELECTOR -->
+    <div class="grade-selector reveal">
+      <button class="grade-btn active" data-grade="all" onclick="selectGrade('all', this)">All Grades</button>
+      <button class="grade-btn" data-grade="8"  onclick="selectGrade('8',  this)">Grade 8</button>
+      <button class="grade-btn" data-grade="9"  onclick="selectGrade('9',  this)">Grade 9</button>
+      <button class="grade-btn" data-grade="10" onclick="selectGrade('10', this)">Grade 10</button>
+      <button class="grade-btn" data-grade="11" onclick="selectGrade('11', this)">Grade 11</button>
+      <button class="grade-btn" data-grade="12" onclick="selectGrade('12', this)">Grade 12</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAPS OVERVIEW STRIP -->
+<div class="caps-strip">
+  <div class="caps-strip-inner">
+    <div class="caps-strip-item">
+      <strong>8</strong><span>Subject Areas</span>
+    </div>
+    <div class="caps-strip-item">
+      <strong>5</strong><span>Grade Levels</span>
+    </div>
+    <div class="caps-strip-item">
+      <strong>100+</strong><span>Resources Mapped</span>
+    </div>
+    <div class="caps-strip-item">
+      <strong>DBE</strong><span>Framework Aligned</span>
+    </div>
+    <div class="caps-strip-item">
+      <strong>Free</strong><span>For All Students</span>
+    </div>
+  </div>
+</div>
+
+<!-- SUBJECT TABS -->
+<section class="caps-main">
+  <div class="caps-main-inner">
+
+    <div class="caps-subject-nav reveal">
+      <button class="subj-tab active" data-subject="maths"    onclick="selectSubject('maths',    this)">📐 Mathematics</button>
+      <button class="subj-tab"        data-subject="science"  onclick="selectSubject('science',  this)">🔬 Physical Sciences</button>
+      <button class="subj-tab"        data-subject="english"  onclick="selectSubject('english',  this)">📖 English</button>
+      <button class="subj-tab"        data-subject="life"     onclick="selectSubject('life',     this)">🌿 Life Sciences</button>
+      <button class="subj-tab"        data-subject="history"  onclick="selectSubject('history',  this)">📜 History</button>
+      <button class="subj-tab"        data-subject="geography"onclick="selectSubject('geography',this)">🌍 Geography</button>
+      <button class="subj-tab"        data-subject="accounting"onclick="selectSubject('accounting',this)">💰 Accounting</button>
+      <button class="subj-tab"        data-subject="lo"       onclick="selectSubject('lo',       this)">❤️ Life Orientation</button>
+    </div>
+
+    <!-- CONTENT PANELS -->
+    <div id="caps-content">
+
+      <!-- ── MATHEMATICS ── -->
+      <div class="caps-panel active" id="panel-maths">
+        <div class="caps-panel-header">
+          <div>
+            <span class="label">CAPS Subject</span>
+            <h2>Mathematics</h2>
+            <p>Grades 8–12 · Compulsory subject · 4–5 hours per week</p>
+          </div>
+          <div class="caps-dbe-badge">DBE CAPS Aligned ✓</div>
+        </div>
+
+        <!-- GRADE CONTENT -->
+        <div class="caps-grade-content" id="maths-content">
+
+          <div class="caps-grade-block" data-grades="8,9">
+            <div class="caps-grade-tag">Grades 8 – 9 (Senior Phase)</div>
+            <div class="caps-topic-grid">
+              <div class="caps-topic-card">
+                <div class="caps-topic-icon">🔢</div>
+                <h4>Numbers & Operations</h4>
+                <ul><li>Integers, fractions, decimals</li><li>Ratio and proportion</li><li>Percentages</li><li>Exponents and roots</li></ul>
+                <div class="caps-resources">
+                  <a href="https://www.siyavula.com/read/maths/grade-8" target="_blank" class="caps-res-link">📗 Siyavula Grade 8</a>
+                  <a href="https://www.khanacademy.org/math/cc-seventh-grade-math" target="_blank" class="caps-res-link">🎥 Khan Academy</a>
+                </div>
+              </div>
+              <div class="caps-topic-card">
+                <div class="caps-topic-icon">🔡</div>
+                <h4>Algebra & Patterns</h4>
+                <ul><li>Linear equations</li><li>Algebraic expressions</li><li>Number patterns & sequences</li><li>Functions (basic)</li></ul>
+                <div class="caps-resources">
+                  <a href="https://www.siyavula.com" target="_blank" class="caps-res-link">📗 Siyavula</a>
+                  <a href="https://www.khanacademy.org/math/algebra" target="_blank" class="caps-res-link">🎥 Khan Algebra</a>
+                </div>
+              </div>
+              <div class="caps-topic-card">
+                <div class="caps-topic-icon">📐</div>
+                <h4>Geometry & Measurement</h4>
+                <ul><li>Properties of 2D shapes</li><li>Area, perimeter, volume</li><li>Transformations</li><li>Theorem of Pythagoras</li></ul>
+                <div class="caps-resources">
+                  <a href="https://www.khanacademy.org/math/basic-geo" target="_blank" class="caps-res-link">🎥 Khan Geometry</a>
+                </div>
+              </div>
+              <div class="caps-topic-card">
+                <div class="caps-topic-icon">📊</div>
+                <h4>Data Handling & Probability</h4>
+                <ul><li>Collecting and organising data</li><li>Bar graphs, pie charts, histograms</li><li>Mean, median, mode</li><li>Basic probability</li></ul>
+                <div class="caps-resources">
+                  <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" class="caps-res-link">🎥 Khan Statistics</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="caps-grade-block" data-grades="10,11,12">
+            <div class="caps-grade-tag">Grades 10 – 12 (FET Phase)</div>
+            <div class="caps-topic-grid">
+              <div class="caps-topic-card">
+                <div class="caps-topic-icon">📈</div>
+                <h4>Functions & Algebra</h4>
+                <ul><li>Quadratic, exponential, logarithmic functions</li><li>Equations and inequalities</li><li>Polynomials</li><li>Financial mathematics</li></ul>
+                <div class="caps-resources">
+                  <a href="https://www.siyavula.com/read/maths/grade-10" target="_blank" class="caps-res-link">📗 Siyavula Gr 10</a>
+                  <a href="https://www.siyavula.com/read/maths/grade-12" target="_blank" class="caps-res-link">📗 Siyavula Gr 12</a>
+                </div>
+              </div>
+              <div class="caps-topic-card">
+                <div class="caps-topic-icon">📐</div>
+                <h4>Trigonometry</h4>
+                <ul><li>Trig functions: sin, cos, tan</li><li>Trig equations and identities</li><li>2D and 3D problems</li><li>Sine, cosine & area rules</li></ul>
+                <div class="caps-resources">
+                  <a href="https://www.khanacademy.org/math/trigonometry" target="_blank" class="caps-res-link">🎥 Khan Trig</a>
+                </div>
+              </div>
+              <div class="caps-topic-card">
+                <div class="caps-topic-icon">🔵</div>
+                <h4>Euclidean Geometry</h4>
+                <ul><li>Circle theorems</li><li>Similarity and congruence</li><li>Proofs</li><li>Coordinate geometry</li></ul>
+                <div class="caps-resources">
+                  <a href="https://www.siyavula.com" target="_blank" class="caps-res-link">📗 Siyavula</a>
+                </div>
+              </div>
+              <div class="caps-topic-card">
+                <div class="caps-topic-icon">📊</div>
+                <h4>Statistics & Probability</h4>
+                <ul><li>Regression and correlation</li><li>Normal distribution</li><li>Counting principles</li><li>Binomial theorem (Gr 12)</li></ul>
+                <div class="caps-resources">
+                  <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" class="caps-res-link">🎥 Khan Statistics</a>
+                  <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="caps-res-link">📄 DBE Past Papers</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXAM TIPS -->
+          <div class="caps-exam-tips">
+            <h3>📝 Mathematics Exam Tips</h3>
+            <div class="tips-grid">
+              <div class="tip-item"><span>01</span><p>Always show all working — method marks are awarded even if the final answer is wrong.</p></div>
+              <div class="tip-item"><span>02</span><p>Memorise your formulae sheet but also know how to derive them — examiners test understanding.</p></div>
+              <div class="tip-item"><span>03</span><p>Practise past papers under timed conditions from at least 6 weeks before exams.</p></div>
+              <div class="tip-item"><span>04</span><p>Start with questions you know — build confidence before tackling harder problems.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PHYSICAL SCIENCES ── -->
+      <div class="caps-panel" id="panel-science">
+        <div class="caps-panel-header">
+          <div>
+            <span class="label">CAPS Subject</span>
+            <h2>Physical Sciences</h2>
+            <p>Grades 10–12 · Elective subject · 4 hours per week</p>
+          </div>
+          <div class="caps-dbe-badge">DBE CAPS Aligned ✓</div>
+        </div>
+        <div class="caps-grade-block" data-grades="10,11,12">
+          <div class="caps-grade-tag">Grades 10 – 12 (FET Phase)</div>
+          <div class="caps-topic-grid">
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">⚡</div>
+              <h4>Electricity & Magnetism</h4>
+              <ul><li>Ohm's Law and circuits</li><li>Electric fields and potential</li><li>Magnetic fields and motors</li><li>Electromagnetic induction (Gr 12)</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.siyavula.com/read/science/grade-10" target="_blank" class="caps-res-link">📗 Siyavula</a>
+                <a href="https://www.khanacademy.org/science/physics/electricity-magnetism" target="_blank" class="caps-res-link">🎥 Khan Physics</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🏃</div>
+              <h4>Mechanics & Motion</h4>
+              <ul><li>Newton's Laws of motion</li><li>Vectors and scalars</li><li>Energy, work and power</li><li>Momentum and impulse (Gr 12)</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/science/physics/forces-newtons-laws" target="_blank" class="caps-res-link">🎥 Khan Mechanics</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">⚗️</div>
+              <h4>Chemistry</h4>
+              <ul><li>Atomic structure and periodic table</li><li>Chemical bonding and reactions</li><li>Acids, bases and pH</li><li>Organic chemistry (Gr 12)</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/science/chemistry" target="_blank" class="caps-res-link">🎥 Khan Chemistry</a>
+                <a href="https://www.siyavula.com" target="_blank" class="caps-res-link">📗 Siyavula</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🌊</div>
+              <h4>Waves, Sound & Light</h4>
+              <ul><li>Transverse and longitudinal waves</li><li>Properties of sound</li><li>Electromagnetic radiation</li><li>Doppler effect (Gr 12)</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/science/physics/mechanical-waves-and-sound" target="_blank" class="caps-res-link">🎥 Khan Waves</a>
+              </div>
+            </div>
+          </div>
+          <div class="caps-exam-tips">
+            <h3>📝 Physical Sciences Exam Tips</h3>
+            <div class="tips-grid">
+              <div class="tip-item"><span>01</span><p>Learn all formulae — Physical Sciences has a data sheet but you need to know which formula applies.</p></div>
+              <div class="tip-item"><span>02</span><p>Draw free body diagrams for every mechanics problem — it prevents sign errors.</p></div>
+              <div class="tip-item"><span>03</span><p>Chemistry and Physics are separate sections — don't let a weak chemistry paper kill your physics mark.</p></div>
+              <div class="tip-item"><span>04</span><p>Practise unit conversions until they're automatic — marks are lost here every year.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ENGLISH ── -->
+      <div class="caps-panel" id="panel-english">
+        <div class="caps-panel-header">
+          <div>
+            <span class="label">CAPS Subject</span>
+            <h2>English Home Language / FAL</h2>
+            <p>Grades 8–12 · Compulsory subject · 4–5 hours per week</p>
+          </div>
+          <div class="caps-dbe-badge">DBE CAPS Aligned ✓</div>
+        </div>
+        <div class="caps-grade-block" data-grades="8,9,10,11,12">
+          <div class="caps-grade-tag">Grades 8 – 12</div>
+          <div class="caps-topic-grid">
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">✍️</div>
+              <h4>Writing & Presenting</h4>
+              <ul><li>Essays: narrative, descriptive, discursive, argumentative</li><li>Formal letters and reports</li><li>Summaries and paraphrasing</li><li>Transactional writing</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.education.gov.za" target="_blank" class="caps-res-link">📄 DBE Guidelines</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">📖</div>
+              <h4>Reading & Viewing</h4>
+              <ul><li>Comprehension strategies</li><li>Visual literacy (adverts, cartoons)</li><li>Prescribed literature and poetry</li><li>Contextual analysis</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="caps-res-link">📄 Past Papers</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🗣️</div>
+              <h4>Listening & Speaking</h4>
+              <ul><li>Prepared and unprepared speeches</li><li>Debates and discussions</li><li>Oral presentations</li><li>Listening comprehension</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.youtube.com" target="_blank" class="caps-res-link">🎥 YouTube Speeches</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🔤</div>
+              <h4>Language Structures</h4>
+              <ul><li>Grammar and punctuation</li><li>Parts of speech</li><li>Sentence construction</li><li>Vocabulary and idioms</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.grammarly.com" target="_blank" class="caps-res-link">🔧 Grammarly</a>
+              </div>
+            </div>
+          </div>
+          <div class="caps-exam-tips">
+            <h3>📝 English Exam Tips</h3>
+            <div class="tips-grid">
+              <div class="tip-item"><span>01</span><p>Read the comprehension passage twice — once for general understanding, once to find specific answers.</p></div>
+              <div class="tip-item"><span>02</span><p>For essays, plan for 5 minutes before writing. Structure = introduction, 3 body paragraphs, conclusion.</p></div>
+              <div class="tip-item"><span>03</span><p>Learn 10 new vocabulary words per week — a richer vocabulary improves every section of the exam.</p></div>
+              <div class="tip-item"><span>04</span><p>Summaries must be in your own words — copying from the passage loses marks automatically.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LIFE SCIENCES ── -->
+      <div class="caps-panel" id="panel-life">
+        <div class="caps-panel-header">
+          <div>
+            <span class="label">CAPS Subject</span>
+            <h2>Life Sciences</h2>
+            <p>Grades 10–12 · Elective subject · 4 hours per week</p>
+          </div>
+          <div class="caps-dbe-badge">DBE CAPS Aligned ✓</div>
+        </div>
+        <div class="caps-grade-block" data-grades="10,11,12">
+          <div class="caps-grade-tag">Grades 10 – 12 (FET Phase)</div>
+          <div class="caps-topic-grid">
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🧬</div>
+              <h4>Cell Biology</h4>
+              <ul><li>Cell structure and organelles</li><li>Cell division: mitosis & meiosis</li><li>Cellular respiration</li><li>Photosynthesis</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/science/biology/cell-biology" target="_blank" class="caps-res-link">🎥 Khan Biology</a>
+                <a href="https://www.siyavula.com" target="_blank" class="caps-res-link">📗 Siyavula</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🧠</div>
+              <h4>Human Biology</h4>
+              <ul><li>Nervous and endocrine system</li><li>Digestion and nutrition</li><li>Circulation and respiration</li><li>Reproduction and development</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/science/biology/human-biology" target="_blank" class="caps-res-link">🎥 Khan Human Bio</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🌿</div>
+              <h4>Ecology & Environment</h4>
+              <ul><li>Ecosystems and biomes</li><li>Food chains and energy flow</li><li>Population ecology</li><li>Environmental impact</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/science/biology/ecology" target="_blank" class="caps-res-link">🎥 Khan Ecology</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🔬</div>
+              <h4>Genetics & Evolution</h4>
+              <ul><li>Mendelian genetics</li><li>DNA structure and protein synthesis</li><li>Mutations and genetic disorders</li><li>Theory of evolution (Gr 12)</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/science/biology/her-biology" target="_blank" class="caps-res-link">🎥 Khan Genetics</a>
+                <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="caps-res-link">📄 Past Papers</a>
+              </div>
+            </div>
+          </div>
+          <div class="caps-exam-tips">
+            <h3>📝 Life Sciences Exam Tips</h3>
+            <div class="tips-grid">
+              <div class="tip-item"><span>01</span><p>Draw and label diagrams — Life Sciences examiners award marks for accurate, neat diagrams.</p></div>
+              <div class="tip-item"><span>02</span><p>Learn definitions precisely — one wrong word in a definition can cost you the mark.</p></div>
+              <div class="tip-item"><span>03</span><p>Understand processes (e.g. photosynthesis) as steps — don't just memorise, understand the sequence.</p></div>
+              <div class="tip-item"><span>04</span><p>Genetics problems require practice — do at least 20 Punnett square exercises before the exam.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HISTORY ── -->
+      <div class="caps-panel" id="panel-history">
+        <div class="caps-panel-header">
+          <div>
+            <span class="label">CAPS Subject</span>
+            <h2>History</h2>
+            <p>Grades 8–12 · Elective subject · 3–4 hours per week</p>
+          </div>
+          <div class="caps-dbe-badge">DBE CAPS Aligned ✓</div>
+        </div>
+        <div class="caps-grade-block" data-grades="8,9,10,11,12">
+          <div class="caps-grade-tag">Grades 8 – 12</div>
+          <div class="caps-topic-grid">
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🌍</div>
+              <h4>African History</h4>
+              <ul><li>Pre-colonial African societies</li><li>Colonialism and its impacts</li><li>African independence movements</li><li>Post-apartheid South Africa</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.sahistory.org.za" target="_blank" class="caps-res-link">📗 SA History Archive</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🏛️</div>
+              <h4>World History</h4>
+              <ul><li>World War I and II</li><li>Cold War</li><li>The Holocaust</li><li>Globalisation and human rights</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/humanities/world-history" target="_blank" class="caps-res-link">🎥 Khan World History</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">✍️</div>
+              <h4>Historical Skills</h4>
+              <ul><li>Source-based questions</li><li>Essay writing for History</li><li>Evaluating evidence</li><li>Comparing historical perspectives</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="caps-res-link">📄 Past Papers</a>
+              </div>
+            </div>
+          </div>
+          <div class="caps-exam-tips">
+            <h3>📝 History Exam Tips</h3>
+            <div class="tips-grid">
+              <div class="tip-item"><span>01</span><p>Source questions: always refer back to the source with quotes — don't just write general knowledge.</p></div>
+              <div class="tip-item"><span>02</span><p>Essays need a clear argument in the introduction — don't just describe, analyse and evaluate.</p></div>
+              <div class="tip-item"><span>03</span><p>Know your key dates, people, and events — create a timeline for each topic you study.</p></div>
+              <div class="tip-item"><span>04</span><p>Understand the difference between causes, events, and consequences for every topic.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GEOGRAPHY ── -->
+      <div class="caps-panel" id="panel-geography">
+        <div class="caps-panel-header">
+          <div>
+            <span class="label">CAPS Subject</span>
+            <h2>Geography</h2>
+            <p>Grades 8–12 · Elective subject · 3–4 hours per week</p>
+          </div>
+          <div class="caps-dbe-badge">DBE CAPS Aligned ✓</div>
+        </div>
+        <div class="caps-grade-block" data-grades="8,9,10,11,12">
+          <div class="caps-grade-tag">Grades 8 – 12</div>
+          <div class="caps-topic-grid">
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🌋</div>
+              <h4>Physical Geography</h4>
+              <ul><li>Lithosphere and plate tectonics</li><li>Atmosphere and climate</li><li>Hydrosphere and water cycle</li><li>Biosphere and ecosystems</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/science/earth-and-space-science" target="_blank" class="caps-res-link">🎥 Khan Earth Science</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🏙️</div>
+              <h4>Human Geography</h4>
+              <ul><li>Population and urbanisation</li><li>Rural and urban settlement</li><li>Economic activities</li><li>Development and inequality</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.education.gov.za" target="_blank" class="caps-res-link">📄 DBE Resources</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🗺️</div>
+              <h4>Mapwork</h4>
+              <ul><li>Topographic maps and contours</li><li>Grid references and scale</li><li>Aerial photographs</li><li>Orthophoto maps (Gr 12)</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="caps-res-link">📄 Past Papers</a>
+              </div>
+            </div>
+          </div>
+          <div class="caps-exam-tips">
+            <h3>📝 Geography Exam Tips</h3>
+            <div class="tips-grid">
+              <div class="tip-item"><span>01</span><p>Mapwork requires practice with actual maps — do at least 10 past paper mapwork questions before exams.</p></div>
+              <div class="tip-item"><span>02</span><p>Use geographical terminology precisely — vague language loses marks.</p></div>
+              <div class="tip-item"><span>03</span><p>Link physical and human geography — examiners love questions that connect both.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ACCOUNTING ── -->
+      <div class="caps-panel" id="panel-accounting">
+        <div class="caps-panel-header">
+          <div>
+            <span class="label">CAPS Subject</span>
+            <h2>Accounting</h2>
+            <p>Grades 10–12 · Elective subject · 4 hours per week</p>
+          </div>
+          <div class="caps-dbe-badge">DBE CAPS Aligned ✓</div>
+        </div>
+        <div class="caps-grade-block" data-grades="10,11,12">
+          <div class="caps-grade-tag">Grades 10 – 12 (FET Phase)</div>
+          <div class="caps-topic-grid">
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">📒</div>
+              <h4>Financial Accounting</h4>
+              <ul><li>Bookkeeping and journals</li><li>Ledger accounts and trial balance</li><li>Income statement and balance sheet</li><li>Cash flow statements (Gr 12)</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="caps-res-link">📄 Past Papers</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🏢</div>
+              <h4>Managerial Accounting</h4>
+              <ul><li>Budgets and cost accounting</li><li>Break-even analysis</li><li>Inventory management</li><li>Manufacturing accounts</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.khanacademy.org/economics-finance-domain" target="_blank" class="caps-res-link">🎥 Khan Finance</a>
+              </div>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">📊</div>
+              <h4>Financial Analysis</h4>
+              <ul><li>Ratio analysis</li><li>Interpreting financial statements</li><li>Auditing concepts</li><li>Ethics in accounting</li></ul>
+              <div class="caps-resources">
+                <a href="https://www.education.gov.za" target="_blank" class="caps-res-link">📄 DBE Resources</a>
+              </div>
+            </div>
+          </div>
+          <div class="caps-exam-tips">
+            <h3>📝 Accounting Exam Tips</h3>
+            <div class="tips-grid">
+              <div class="tip-item"><span>01</span><p>Every debit needs a credit — always check your entries balance before moving on.</p></div>
+              <div class="tip-item"><span>02</span><p>Know the accounting equation: Assets = Equity + Liabilities. Everything flows from this.</p></div>
+              <div class="tip-item"><span>03</span><p>Ratio analysis questions are often 10–15 marks — master the 8 key ratios before exams.</p></div>
+              <div class="tip-item"><span>04</span><p>Show all calculations clearly — even wrong answers get method marks if working is visible.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LIFE ORIENTATION ── -->
+      <div class="caps-panel" id="panel-lo">
+        <div class="caps-panel-header">
+          <div>
+            <span class="label">CAPS Subject</span>
+            <h2>Life Orientation</h2>
+            <p>Grades 8–12 · Compulsory subject · 2 hours per week</p>
+          </div>
+          <div class="caps-dbe-badge">DBE CAPS Aligned ✓</div>
+        </div>
+        <div class="caps-grade-block" data-grades="8,9,10,11,12">
+          <div class="caps-grade-tag">Grades 8 – 12</div>
+          <div class="caps-topic-grid">
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🧘</div>
+              <h4>Personal Wellbeing</h4>
+              <ul><li>Mental health and stress management</li><li>Self-concept and identity</li><li>Relationships and sexuality education</li><li>Substance abuse prevention</li></ul>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">🏃</div>
+              <h4>Physical Education</h4>
+              <ul><li>Sport and physical activity</li><li>Health and nutrition</li><li>Fitness and exercise</li><li>Team sports and fair play</li></ul>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">⚖️</div>
+              <h4>Citizenship & Democracy</h4>
+              <ul><li>The SA Constitution and rights</li><li>Democracy and governance</li><li>Human rights and dignity</li><li>Community engagement</li></ul>
+            </div>
+            <div class="caps-topic-card">
+              <div class="caps-topic-icon">💼</div>
+              <h4>Career & Study Skills</h4>
+              <ul><li>Career exploration and planning</li><li>Study skills and time management</li><li>CV writing and job applications</li><li>Tertiary study options</li></ul>
+              <div class="caps-resources">
+                <a href="opportunities.html" class="caps-res-link">🎯 Opportunities Page</a>
+                <a href="tools.html" class="caps-res-link">🛠 Study Planner</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end caps-content -->
+
+    <!-- CAPS FOOTER NOTE -->
+    <div class="caps-footer-note reveal">
+      <div class="caps-fn-inner">
+        <div class="caps-fn-icon">🇿🇦</div>
+        <div>
+          <h3>About CAPS Alignment</h3>
+          <p>
+            The Curriculum and Assessment Policy Statement (CAPS) is the official curriculum framework
+            of the South African Department of Basic Education. All content on Student Hub is developed
+            to support and supplement the CAPS curriculum for Grades 8–12. Student Hub is an independent
+            educational platform — not affiliated with the DBE — but built in full alignment with its
+            learning outcomes and assessment standards.
+          </p>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="https://www.education.gov.za" target="_blank" class="btn btn-outline" style="font-size:12px;padding:9px 18px;">DBE Website →</a>
+            <a href="https://www.education.gov.za/Curriculum/NationalSeniorCertificate(NSC)Examinations/NSCPastExaminationPapers.aspx" target="_blank" class="btn btn-outline" style="font-size:12px;padding:9px 18px;">NSC Past Papers →</a>
+            <a href="contact.html" class="btn btn-primary" style="font-size:12px;padding:9px 18px;">Partner with Us →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end caps-main-inner -->
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="tools.html">Tools</a>
+      <a href="resources.html">Resources</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="teacher-portal.html">Teachers</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="lang-switcher" style="margin-bottom:12px;"></div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems · CAPS Aligned</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

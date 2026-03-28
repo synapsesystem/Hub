@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<div id="progress-bar"></div>
+
+<!-- HEADER (minimal) -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-logo">Student<span>Hub</span></a>
+    <div style="font-size:13px; color:var(--muted);">
+      Already registered? <a href="#" onclick="showTab('login')" style="color:var(--green);">Sign In</a>
+    </div>
+  </nav>
+</header>
+
+<div class="auth-wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-inner">
+      <div class="auth-brand">
+        <div class="auth-brand-icon">🎓</div>
+        <h1>Student<span>Hub</span></h1>
+        <p>South Africa's free student platform</p>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feature"><span>✅</span> Track your grades and progress</div>
+        <div class="auth-feature"><span>✅</span> CAPS-aligned study resources</div>
+        <div class="auth-feature"><span>✅</span> Bursary and opportunity finder</div>
+        <div class="auth-feature"><span>✅</span> Built-in Pomodoro timer</div>
+        <div class="auth-feature"><span>✅</span> Daily motivation and habits</div>
+        <div class="auth-feature"><span>✅</span> 100% free — always</div>
+      </div>
+      <div class="auth-stat-row">
+        <div class="auth-stat"><strong>50+</strong><span>Study tips</span></div>
+        <div class="auth-stat"><strong>30+</strong><span>Bursaries</span></div>
+        <div class="auth-stat"><strong>Free</strong><span>Forever</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL — FORMS -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login-btn"    onclick="showTab('login')">Sign In</button>
+        <button class="auth-tab"        id="tab-register-btn" onclick="showTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-panel active" id="panel-login">
+        <div class="auth-welcome">
+          <h2>Welcome back 👋</h2>
+          <p>Sign in to your Student Hub account</p>
+        </div>
+        <form onsubmit="handleLogin(event)" novalidate>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="login-email" placeholder="you@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="password-wrap">
+              <input type="password" id="login-password" placeholder="Your password" required>
+              <button type="button" class="toggle-pw" onclick="togglePw('login-password', this)">👁</button>
+            </div>
+          </div>
+          <div class="auth-error" id="login-error"></div>
+          <button type="submit" class="btn btn-primary auth-submit" id="login-btn">
+            <span id="login-btn-text">Sign In</span>
+          </button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="showTab('register')">Register free →</a></p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="auth-panel" id="panel-register">
+        <div class="auth-welcome">
+          <h2>Create your account</h2>
+          <p>Join thousands of South African students</p>
+        </div>
+        <form onsubmit="handleRegister(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="reg-firstname" placeholder="e.g. Thabo" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="reg-lastname" placeholder="e.g. Nkosi" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="reg-email" placeholder="you@email.com" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Grade *</label>
+              <select id="reg-grade" required>
+                <option value="" disabled selected>Select grade</option>
+                <option>Grade 8</option><option>Grade 9</option>
+                <option>Grade 10</option><option>Grade 11</option>
+                <option>Grade 12</option>
+                <option>University Year 1</option>
+                <option>University Year 2</option>
+                <option>University Year 3+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Province *</label>
+              <select id="reg-province" required>
+                <option value="" disabled selected>Select province</option>
+                <option>Gauteng</option><option>Western Cape</option>
+                <option>KwaZulu-Natal</option><option>Eastern Cape</option>
+                <option>Limpopo</option><option>Mpumalanga</option>
+                <option>North West</option><option>Free State</option>
+                <option>Northern Cape</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>School Name *</label>
+            <input type="text" id="reg-school" placeholder="e.g. Soweto High School" required>
+          </div>
+          <div class="form-group">
+            <label>Password *</label>
+            <div class="password-wrap">
+              <input type="password" id="reg-password" placeholder="Min. 6 characters" required minlength="6">
+              <button type="button" class="toggle-pw" onclick="togglePw('reg-password', this)">👁</button>
+            </div>
+          </div>
+          <div class="auth-error" id="register-error"></div>
+          <button type="submit" class="btn btn-primary auth-submit" id="register-btn">
+            <span id="register-btn-text">Create Account</span>
+          </button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showTab('login')">Sign in →</a></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

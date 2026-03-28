@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Portal — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress-bar"></div>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="parent-portal.html" onclick="closeMobileNav()">Parent Portal</a>
+  <a href="teacher-portal.html" onclick="closeMobileNav()">Teacher Portal</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="parent-portal.html" class="active">Parents</a></li>
+      <li><a href="teacher-portal.html">Teachers</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-user" id="nav-user"></div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="teacher-hero">
+  <div class="teacher-hero-inner">
+    <div class="reveal">
+      <div class="caps-badge">👨‍👩‍👧 For Parents & Guardians</div>
+      <h1 class="section-title" style="font-size:clamp(32px,5vw,58px);margin-top:16px;">Parent Portal</h1>
+      <p class="section-sub" style="max-width:600px;">Stay connected to your child's learning journey. See their study activity, daily streak, completed tasks, and progress — all in one place, free.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="showParentTab('register')">Register as Parent</button>
+        <button class="btn btn-outline" onclick="showParentTab('login')">Parent Sign In</button>
+      </div>
+    </div>
+    <div class="teacher-hero-stats reveal">
+      <div class="tp-benefit"><span>📊</span><div><strong>Activity Reports</strong><p>See exactly how much your child is studying each day.</p></div></div>
+      <div class="tp-benefit"><span>🔥</span><div><strong>Streak Tracking</strong><p>Know when your child is keeping up their daily habit.</p></div></div>
+      <div class="tp-benefit"><span>✅</span><div><strong>Task Progress</strong><p>See which tasks they've completed.</p></div></div>
+      <div class="tp-benefit"><span>💸</span><div><strong>100% Free</strong><p>No subscriptions, no hidden fees.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<section style="padding:48px 5% 100px;">
+  <div style="max-width:1100px;margin:0 auto;">
+
+    <div id="parent-auth-section">
+      <div class="teacher-tabs reveal">
+        <button class="teacher-tab active" id="pt-register" onclick="showParentTab('register')">Register</button>
+        <button class="teacher-tab" id="pt-login" onclick="showParentTab('login')">Sign In</button>
+      </div>
+
+      <div class="teacher-panel active" id="pp-register">
+        <div style="max-width:540px;">
+          <div class="tool-box reveal">
+            <div class="tool-box-header">
+              <h2>Create Parent Account</h2>
+              <p>Register to monitor your child's activity on Student Hub.</p>
+            </div>
+            <div style="padding:28px 36px 36px;">
+              <form onsubmit="handleParentRegister(event)" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Your First Name *</label>
+                    <input type="text" id="pr-firstname" placeholder="e.g. Thandi" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Your Last Name *</label>
+                    <input type="text" id="pr-lastname" placeholder="e.g. Khumalo" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Your Email *</label>
+                  <input type="email" id="pr-email" placeholder="parent@email.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Child's Email Address *</label>
+                  <input type="email" id="pr-child-email" placeholder="child@email.com (must match their Student Hub account)" required>
+                </div>
+                <div class="form-group">
+                  <label>Password *</label>
+                  <div class="password-wrap">
+                    <input type="password" id="pr-password" placeholder="Min. 6 characters" required minlength="6">
+                    <button type="button" class="toggle-pw" onclick="togglePw('pr-password',this)">👁</button>
+                  </div>
+                </div>
+                <div class="auth-error" id="pr-error"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Create Parent Account</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-panel" id="pp-login">
+        <div style="max-width:480px;">
+          <div class="tool-box reveal">
+            <div class="tool-box-header">
+              <h2>Parent Sign In</h2>
+              <p>Access your child's activity dashboard.</p>
+            </div>
+            <div style="padding:28px 36px 36px;">
+              <form onsubmit="handleParentLogin(event)" novalidate>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="pl-email" placeholder="parent@email.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Password</label>
+                  <div class="password-wrap">
+                    <input type="password" id="pl-password" placeholder="Your password" required>
+                    <button type="button" class="toggle-pw" onclick="togglePw('pl-password',this)">👁</button>
+                  </div>
+                </div>
+                <div class="auth-error" id="pl-error"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARENT DASHBOARD -->
+    <div id="parent-dashboard" style="display:none;">
+      <div class="teacher-dash-header reveal">
+        <div>
+          <span class="label">Parent Dashboard</span>
+          <h2 class="section-title" id="pd-welcome">Welcome</h2>
+          <p style="color:var(--muted);font-size:14px;">Monitoring your child's learning activity</p>
+        </div>
+        <button class="btn" onclick="parentLogout()" style="font-size:13px;padding:10px 18px;background:rgba(255,80,80,0.1);border:1px solid rgba(255,80,80,0.3);color:#ff5050;">Sign Out</button>
+      </div>
+
+      <div id="child-not-found" class="dash-empty" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:48px;">
+        <div style="font-size:48px;margin-bottom:16px;">👧</div>
+        <h3 style="font-family:var(--font-display);color:var(--white);margin-bottom:8px;">Child Not Found</h3>
+        <p>Your child has not registered on Student Hub yet. Share the link with them: <strong style="color:var(--green);">studenthub.co.za</strong></p>
+      </div>
+
+      <div id="child-dashboard">
+        <!-- CHILD PROFILE -->
+        <div class="dash-stats-row reveal" style="margin-bottom:28px;">
+          <div class="dash-stat-card" style="grid-column:span 1;">
+            <div class="dash-stat-icon">👤</div>
+            <div class="dash-stat-val" id="pd-child-name" style="font-size:16px;line-height:1.2;">—</div>
+            <div class="dash-stat-label" id="pd-child-grade">Grade</div>
+          </div>
+          <div class="dash-stat-card"><div class="dash-stat-icon">🔥</div><div class="dash-stat-val" id="pd-streak">0</div><div class="dash-stat-label">Day Streak</div></div>
+          <div class="dash-stat-card"><div class="dash-stat-icon">✅</div><div class="dash-stat-val" id="pd-tasks">0</div><div class="dash-stat-label">Tasks Done</div></div>
+          <div class="dash-stat-card"><div class="dash-stat-icon">⏱</div><div class="dash-stat-val" id="pd-sessions">0</div><div class="dash-stat-label">Study Sessions</div></div>
+          <div class="dash-stat-card"><div class="dash-stat-icon">📅</div><div class="dash-stat-val" id="pd-days">0</div><div class="dash-stat-label">Days Active</div></div>
+        </div>
+
+        <div class="dash-grid reveal">
+          <div class="dash-card">
+            <div class="dash-card-header"><h3>28-Day Activity</h3></div>
+            <div class="activity-grid" id="pd-activity-grid" style="padding:20px 24px 8px;"></div>
+            <div class="activity-legend" style="padding:0 24px 16px;">
+              <span style="font-size:12px;color:var(--muted);">Less</span>
+              <div class="legend-boxes">
+                <div class="act-box" style="background:var(--border);"></div>
+                <div class="act-box" style="background:rgba(0,230,118,0.2);"></div>
+                <div class="act-box" style="background:rgba(0,230,118,0.5);"></div>
+                <div class="act-box" style="background:var(--green);"></div>
+              </div>
+              <span style="font-size:12px;color:var(--muted);">More</span>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-header"><h3>Child's Profile</h3></div>
+            <div style="padding:16px 24px;">
+              <div class="contact-detail" style="margin-bottom:14px;"><div class="contact-icon">🏫</div><div id="pd-school">—</div></div>
+              <div class="contact-detail" style="margin-bottom:14px;"><div class="contact-icon">🌍</div><div id="pd-province">—</div></div>
+              <div class="contact-detail" style="margin-bottom:14px;"><div class="contact-icon">📅</div><div id="pd-joined">—</div></div>
+              <div class="contact-detail"><div class="contact-icon">🕐</div><div id="pd-last-visit">—</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card reveal" style="margin-top:18px;">
+          <div class="dash-card-header">
+            <h3>Goals & Subjects</h3>
+          </div>
+          <div style="padding:16px 24px 20px;">
+            <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">Learning Goals:</p>
+            <p id="pd-goals" style="font-size:14px;color:var(--text);">Not set</p>
+            <p style="font-size:13px;color:var(--muted);margin-top:14px;margin-bottom:8px;">Subjects:</p>
+            <p id="pd-subjects" style="font-size:14px;color:var(--text);">Not set</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="parent-portal.html">Parents</a>
+      <a href="teacher-portal.html">Teachers</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="lang-switcher" style="margin-bottom:12px;"></div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems · CAPS Aligned</div>
+  </div>
+</footer>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

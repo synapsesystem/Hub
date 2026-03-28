@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Tools — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress-bar"></div>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="study-tools.html" onclick="closeMobileNav()">Study Tools</a>
+  <a href="tools.html" onclick="closeMobileNav()">My Tools</a>
+  <a href="dashboard.html" onclick="closeMobileNav()">Dashboard</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="study-tools.html" class="active">Study Tools</a></li>
+      <li><a href="explore.html">Explore</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-user" id="nav-user"></div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <span class="label">Active Learning</span>
+  <h1 class="section-title">Study Tools</h1>
+  <p class="section-sub">Flashcard builder and mock exam generator — the two most powerful active recall tools for exam preparation.</p>
+</div>
+
+<section style="padding:0 5% 100px;">
+  <div style="max-width:1100px;margin:0 auto;">
+
+    <div class="tool-tabs reveal">
+      <button class="tool-tab active" onclick="switchTab('flashcards',this)">🃏 Flashcard Builder</button>
+      <button class="tool-tab" onclick="switchTab('mockexam',this)">📝 Mock Exam</button>
+    </div>
+
+    <!-- FLASHCARD BUILDER -->
+    <div class="tool-panel active" id="tab-flashcards">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+
+        <!-- CREATE -->
+        <div class="tool-box reveal">
+          <div class="tool-box-header">
+            <h2>Create Flashcards</h2>
+            <p>Add question and answer pairs. Cards save automatically.</p>
+          </div>
+          <div style="padding:24px 28px 28px;">
+            <div class="form-group">
+              <label>Deck Name</label>
+              <input type="text" id="deck-name" placeholder="e.g. Biology Chapter 3 — Cells">
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select id="deck-subject">
+                <option>Mathematics</option><option>Physical Sciences</option>
+                <option>Life Sciences</option><option>English</option>
+                <option>History</option><option>Geography</option>
+                <option>Accounting</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Question / Front</label>
+              <textarea id="card-front" placeholder="What is photosynthesis?" style="min-height:80px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Answer / Back</label>
+              <textarea id="card-back" placeholder="The process by which plants use sunlight to convert CO₂ and water into glucose..." style="min-height:80px;"></textarea>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary" style="flex:1;" onclick="addFlashcard()">Add Card</button>
+              <button class="btn btn-outline" onclick="clearDeck()">Clear Deck</button>
+            </div>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+              <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Your Decks</div>
+              <div id="deck-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRACTICE -->
+        <div class="tool-box reveal">
+          <div class="tool-box-header">
+            <h2>Practice Cards</h2>
+            <p id="card-count-label">0 cards in current deck</p>
+          </div>
+          <div style="padding:24px 28px 28px;">
+            <div class="flashcard-display" id="flashcard-display" onclick="flipCard()">
+              <div class="fc-inner" id="fc-inner">
+                <div class="fc-front">
+                  <div class="fc-side-label">Question</div>
+                  <div class="fc-text" id="fc-front-text">Add cards to start practising</div>
+                </div>
+                <div class="fc-back">
+                  <div class="fc-side-label">Answer</div>
+                  <div class="fc-text" id="fc-back-text"></div>
+                </div>
+              </div>
+            </div>
+            <div class="fc-hint">Click card to flip</div>
+            <div class="fc-controls">
+              <button class="btn btn-outline" onclick="prevCard()">← Prev</button>
+              <span class="fc-progress" id="fc-progress">0 / 0</span>
+              <button class="btn btn-outline" onclick="nextCard()">Next →</button>
+            </div>
+            <div class="fc-rating" id="fc-rating" style="display:none;">
+              <p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:10px;">How well did you know this?</p>
+              <div style="display:flex;gap:8px;justify-content:center;">
+                <button class="btn" style="background:rgba(255,80,80,0.15);color:#ff5050;border:1px solid rgba(255,80,80,0.3);font-size:12px;padding:8px 14px;" onclick="rateCard('hard')">😓 Hard</button>
+                <button class="btn" style="background:rgba(255,180,0,0.15);color:#ffb400;border:1px solid rgba(255,180,0,0.3);font-size:12px;padding:8px 14px;" onclick="rateCard('ok')">😐 OK</button>
+                <button class="btn" style="background:var(--green-dim);color:var(--green);border:1px solid var(--green-line);font-size:12px;padding:8px 14px;" onclick="rateCard('easy')">😊 Easy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CARD LIST -->
+      <div class="tool-box reveal" style="margin-top:20px;">
+        <div class="dash-card-header" style="padding:16px 28px;">
+          <h3>Cards in Deck</h3>
+          <span id="deck-card-count" style="font-size:13px;color:var(--muted);">0 cards</span>
+        </div>
+        <div id="cards-list" style="padding:0 28px 20px;"></div>
+      </div>
+    </div>
+
+    <!-- MOCK EXAM -->
+    <div class="tool-panel" id="tab-mockexam">
+      <div class="tool-box reveal">
+        <div class="tool-box-header">
+          <h2>Mock Exam Generator</h2>
+          <p>Select a subject and get a timed mock exam with real past paper style questions.</p>
+        </div>
+        <div id="exam-setup" style="padding:24px 36px 28px;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Subject</label>
+              <select id="exam-subject">
+                <option value="maths">Mathematics</option>
+                <option value="science">Physical Sciences</option>
+                <option value="english">English</option>
+                <option value="life">Life Sciences</option>
+                <option value="accounting">Accounting</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Grade</label>
+              <select id="exam-grade">
+                <option>Grade 10</option><option>Grade 11</option><option selected>Grade 12</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Duration</label>
+              <select id="exam-duration">
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60" selected>60 minutes</option>
+                <option value="90">90 minutes</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="startMockExam()">Start Mock Exam</button>
+        </div>
+
+        <div id="exam-active" style="display:none;padding:0 36px 36px;">
+          <div class="exam-header">
+            <div>
+              <div class="exam-title" id="exam-title">Mathematics Mock Exam</div>
+              <div class="exam-subtitle" id="exam-subtitle">Grade 12 · Answer all questions</div>
+            </div>
+            <div class="exam-timer-wrap">
+              <div class="exam-timer" id="exam-timer">60:00</div>
+              <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Remaining</div>
+            </div>
+          </div>
+          <div id="exam-questions"></div>
+          <div style="display:flex;gap:10px;margin-top:24px;">
+            <button class="btn btn-primary" onclick="submitExam()">Submit Exam</button>
+            <button class="btn btn-outline" onclick="endExam()">End Without Submitting</button>
+          </div>
+        </div>
+
+        <div id="exam-results" style="display:none;padding:0 36px 36px;">
+          <div class="exam-result-card">
+            <div class="exam-result-score" id="exam-result-score">0/0</div>
+            <div class="exam-result-pct" id="exam-result-pct">0%</div>
+            <div class="exam-result-label" id="exam-result-label">Your Score</div>
+          </div>
+          <div id="exam-review"></div>
+          <button class="btn btn-primary" style="margin-top:24px;" onclick="resetExam()">Try Another Exam</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study</a>
+      <a href="curriculum.html">CAPS</a>
+      <a href="explore.html">Explore</a>
+      <a href="tools.html">Tools</a>
+      <a href="teacher-portal.html">Teachers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="lang-switcher" style="margin-bottom:12px;"></div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems · CAPS Aligned</div>
+  </div>
+</footer>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

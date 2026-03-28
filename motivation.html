@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivation — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="study.html" onclick="closeMobileNav()">Study</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="motivation.html" onclick="closeMobileNav()">Motivation</a>
+  <a href="tools.html" onclick="closeMobileNav()">Tools</a>
+  <a href="resources.html" onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- MOTIVATION HERO -->
+<div style="padding: 0 5%;">
+  <div class="motivation-hero">
+    <span class="label">Stay Fired Up</span>
+    <h1 class="section-title">Daily Motivation</h1>
+    <p class="section-sub">A quote a day keeps the excuses away. Tap below for your next dose of fuel.</p>
+
+    <!-- QUOTE CARD -->
+    <div class="quote-card reveal">
+      <p id="quote-text">Discipline is the bridge between goals and accomplishment.</p>
+      <p id="quote-author">— Jim Rohn</p>
+    </div>
+
+    <div class="quote-actions reveal">
+      <button class="btn btn-primary" onclick="newQuote()">🔥 New Quote</button>
+      <button class="btn btn-outline" onclick="copyQuote()">📋 Copy</button>
+      <button class="btn btn-outline" onclick="shareQuote()">🐦 Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- HABIT SECTION -->
+<section style="padding: 0 5% 100px;">
+  <div class="habit-section">
+    <div class="reveal">
+      <span class="label">Build Your Foundation</span>
+      <h2 class="section-title">Winning Habits</h2>
+      <p class="section-sub">Motivation gets you started. Habits keep you going. Build these into your daily routine.</p>
+    </div>
+    <div class="habit-grid reveal">
+
+      <div class="habit-card">
+        <span class="habit-icon">⏰</span>
+        <h3>Wake Up Early</h3>
+        <p>The first hour of your day sets the tone. Get up before distractions start and own your morning before the world demands your attention.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">📓</span>
+        <h3>Daily Journaling</h3>
+        <p>Write 3 things you're grateful for and 1 goal for the day. Takes 5 minutes. Builds mental clarity and self-awareness over time.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">📵</span>
+        <h3>Phone-Free Mornings</h3>
+        <p>Don't touch your phone for the first 30 minutes. Protect your focus and set intentions before social media hijacks your brain.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">🏃</span>
+        <h3>Move Daily</h3>
+        <p>Even 20 minutes of walking improves mood, memory, and concentration. Your body and brain are one system — train both.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">📚</span>
+        <h3>Read 10 Pages a Day</h3>
+        <p>10 pages daily = 12+ books a year. Read about your field, mindset, or stories of people who built something from nothing.</p>
+      </div>
+
+      <div class="habit-card">
+        <span class="habit-icon">🌙</span>
+        <h3>Consistent Sleep</h3>
+        <p>Sleep at the same time every night. Your brain consolidates memory during deep sleep — missing it costs you exam performance.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="motivation.html">Motivation</a>
+      <a href="teacher-portal.html">Teachers</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub &nbsp;·&nbsp; Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

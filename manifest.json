@@ -1,0 +1,50 @@
+{
+  "name": "Student Hub",
+  "short_name": "StudentHub",
+  "description": "South Africa's free student platform — study tools, CAPS resources, bursaries, and more.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#080b08",
+  "theme_color": "#00e676",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education"],
+  "lang": "en-ZA",
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "CAPS Curriculum",
+      "short_name": "CAPS",
+      "description": "Open the CAPS curriculum hub",
+      "url": "/curriculum.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Study Timer",
+      "short_name": "Timer",
+      "description": "Open the Pomodoro study timer",
+      "url": "/study.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "My Dashboard",
+      "short_name": "Dashboard",
+      "description": "Open your student dashboard",
+      "url": "/dashboard.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

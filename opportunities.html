@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunities — Student Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00e676">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StudentHub">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="index.html"         onclick="closeMobileNav()">Home</a>
+  <a href="study.html"         onclick="closeMobileNav()">Study</a>
+  <a href="curriculum.html"    onclick="closeMobileNav()">CAPS Curriculum</a>
+  <a href="opportunities.html" onclick="closeMobileNav()">Opportunities</a>
+  <a href="motivation.html"    onclick="closeMobileNav()">Motivation</a>
+  <a href="tools.html"         onclick="closeMobileNav()">Tools</a>
+  <a href="resources.html"     onclick="closeMobileNav()">Resources</a>
+  <a href="contact.html"       onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<header>
+  <nav>
+    <div class="nav-logo">Student<span>Hub</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="study.html">Study</a></li>
+      <li><a href="curriculum.html">CAPS</a></li>
+      <li><a href="opportunities.html">Opportunities</a></li>
+      <li><a href="motivation.html">Motivation</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <span class="label">Your Future</span>
+  <h1 class="section-title">Opportunities</h1>
+  <p class="section-sub">Bursaries, learnerships, universities, and competitions — curated for South African students.</p>
+</div>
+
+<section style="padding: 0 5% 100px;">
+  <div style="max-width:1100px; margin:0 auto;">
+
+    <!-- DEADLINE TRACKER -->
+    <div class="reveal" style="margin-bottom:56px;">
+      <span class="label">Closing Soon</span>
+      <h2 class="section-title" style="font-size:clamp(22px,3vw,32px);margin-bottom:20px;">Bursary Deadlines</h2>
+      <div class="deadline-grid" id="deadline-grid"></div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap reveal">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="opp-search" placeholder="Search opportunities..." oninput="searchOpps(this.value)">
+      <button class="search-clear" id="search-clear" onclick="clearSearch()" style="display:none;">✕</button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="bursary">Bursaries</button>
+      <button class="filter-btn" data-filter="university">Universities</button>
+      <button class="filter-btn" data-filter="learnership">Learnerships</button>
+      <button class="filter-btn" data-filter="competition">Competitions</button>
+    </div>
+
+    <div id="no-results" class="no-results" style="display:none;">
+      <div style="font-size:36px;margin-bottom:12px;">🔎</div>
+      <p>No opportunities match your search. Try different keywords.</p>
+    </div>
+
+    <div class="opps-grid" id="opps-grid">
+
+      <div class="opp-card reveal" data-type="bursary" data-name="nsfas national student financial aid scheme funding tvet university">
+        <span class="opp-tag">Bursary</span>
+        <h3>NSFAS Funding</h3>
+        <p>Government funding for eligible South African students at public universities and TVET colleges. Covers tuition, accommodation, meals, and transport.</p>
+        <a href="https://www.nsfas.org.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="bursary" data-name="sasol engineering science technology bursary full">
+        <span class="opp-tag">Bursary</span>
+        <h3>Sasol Bursary</h3>
+        <p>Full bursaries for top students in engineering, science, and technology fields. Includes vacation work and possible employment after graduation.</p>
+        <a href="https://www.sasol.com" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="bursary" data-name="allan gray orbis foundation entrepreneurship fellowship">
+        <span class="opp-tag">Bursary</span>
+        <h3>Allan Gray Orbis Foundation</h3>
+        <p>For entrepreneurially-minded students. Offers bursaries plus a fellowship programme for exceptional young South Africans.</p>
+        <a href="https://www.allangrayorbis.org" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="bursary" data-name="nedbank banking finance accounting IT">
+        <span class="opp-tag">Bursary</span>
+        <h3>Nedbank Bursary</h3>
+        <p>Financial bursaries for students studying finance, accounting, IT, or engineering. Includes mentorship and possible employment.</p>
+        <a href="https://www.nedbank.co.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="university" data-name="uct university cape town degree programmes africa">
+        <span class="opp-tag">University</span>
+        <h3>UCT — University of Cape Town</h3>
+        <p>One of Africa's top universities offering over 400 degree programmes. Applications open annually from April.</p>
+        <a href="https://www.uct.ac.za" target="_blank" class="btn btn-outline">Learn More →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="university" data-name="wits witwatersrand johannesburg law medicine engineering business">
+        <span class="opp-tag">University</span>
+        <h3>Wits University</h3>
+        <p>Leading research university in Johannesburg. Known for law, medicine, engineering, and business. Apply from March.</p>
+        <a href="https://www.wits.ac.za" target="_blank" class="btn btn-outline">Learn More →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="university" data-name="unisa distance learning flexible online degree">
+        <span class="opp-tag">University</span>
+        <h3>UNISA — Distance Learning</h3>
+        <p>Study from anywhere in South Africa. One of the world's largest universities offering flexible degrees for working students.</p>
+        <a href="https://www.unisa.ac.za" target="_blank" class="btn btn-outline">Learn More →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="learnership" data-name="transnet learnership engineering logistics ICT stipend">
+        <span class="opp-tag">Learnership</span>
+        <h3>Transnet Learnership</h3>
+        <p>Engineering, logistics, and ICT learnerships for matriculants and graduates. Stipend provided throughout the programme.</p>
+        <a href="https://www.transnet.net" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="learnership" data-name="eskom learnership electricity engineering technical NQF">
+        <span class="opp-tag">Learnership</span>
+        <h3>Eskom Learnership</h3>
+        <p>Technical and engineering learnerships for young South Africans. Earn a NQF qualification while getting real work experience.</p>
+        <a href="https://www.eskom.co.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="competition" data-name="science olympiad grade 8 12 competition bursary prize">
+        <span class="opp-tag">Competition</span>
+        <h3>SA Science Olympiad</h3>
+        <p>Annual competition for Grade 8–12 students in science. Winners earn bursaries, prizes, and international exposure.</p>
+        <a href="https://www.saasta.ac.za" target="_blank" class="btn btn-outline">Enter →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="competition" data-name="mathematics olympiad maths high school grade">
+        <span class="opp-tag">Competition</span>
+        <h3>SA Mathematics Olympiad</h3>
+        <p>One of the oldest maths competitions in SA. Open to all high school students. Prizes, medals, and national recognition.</p>
+        <a href="https://www.samf.ac.za" target="_blank" class="btn btn-outline">Enter →</a>
+      </div>
+
+      <div class="opp-card reveal" data-type="bursary" data-name="absa bursary banking finance commerce actuarial">
+        <span class="opp-tag">Bursary</span>
+        <h3>Absa Group Bursary</h3>
+        <p>Bursaries for students in commerce, IT, actuarial science, and finance. Includes mentorship and vacation work programmes.</p>
+        <a href="https://www.absa.co.za" target="_blank" class="btn btn-outline">Apply →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Student<span>Hub</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="study.html">Study</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="tools.html">Tools</a>
+      <a href="resources.html">Resources</a>
+      <a href="teacher-portal.html">Teachers</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Student Hub · Built by Synapse Systems</div>
+  </div>
+</footer>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
